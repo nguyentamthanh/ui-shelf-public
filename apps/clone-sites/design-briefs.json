@@ -136,6 +136,13 @@
     "assets": ["dam/car/homepage/2026/11-nov-eoy-backup/film", "dam/car/pdp-assets/cartier-logo.svg", "etc.clientlibs/richemont-car/ui/clientlibs-car/clientlib-site/resources", "static/webcomponents"],
     "captureUpdate": "Refresh index.html, etc.clientlibs/richemont-car/ui/clientlibs-car/clientlib-site.2-2-1.min.js, static/webcomponents/AuthButton/AuthButton.umd.js and static/webcomponents/wishListButton/wishListButton.umd.js from the capture root together. Verify the desktop and phone campaigns use their respective MP4."
   },
+  "animejs": {
+    "url": "https://animejs.com/",
+    "layout": "Use the charcoal homepage with the Anime.js wordmark, compact navigation, large white opening statement, and central animated dial ring. Preserve the multicolored dial, bottom-aligned install command and Learn more affordance. Load the original DINish and Berkeley Mono fonts and keep the hero runtime in assets/js/home.js.",
+    "flow": "Keep the opening dial and the vertical demonstrations for transforms, scroll observation, staggering, SVG, draggable springs, timeline, responsive animation and bundle size. Preserve the install copy interaction, Learn more scroll action and the captured routes for Documentation, Easings and Learn. Reuse the original runtime and GLB models to retain timing, controls and rendering.",
+    "mobile": "Use the captured phone layout, compact menu and original dial crop. Verify that the top menu changes state by touch and that Learn more reaches the first section without horizontal overflow. Preserve media queries and mobile font sizes.",
+    "assets": ["assets/js/home.js", "assets/css", "assets/fonts", "assets/models", "assets/draco", "assets/videos", "media/pages", "documentation.html", "easing-editor.html", "learn.html"]
+  },
   "editions": {
     "url": "https://www.shopify.com/editions/spring2026",
     "layout": "Use the Spring ’26 Editions capture. The entry opens the seasonal edition and introduces “150+ updates to sell, shop, and build everywhere”. Pair the near-black #090909 background and white ShopifyInter labels with National2 display type and the edition's full-bleed art and product media.",

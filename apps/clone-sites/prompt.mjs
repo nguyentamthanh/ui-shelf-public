@@ -4,10 +4,13 @@ import archives from "./drive.json" with { type: "json" };
 export function clonePrompt(slug, name, tagline) {
   const brief = briefs[slug];
   const archive = archives[slug];
+  const fallback = archive
+    ? ` The published archive fallback is:\nhttps://drive.usercontent.google.com/download?id=${archive.id}&export=download&confirm=t\n`
+    : "\n";
 
   return [
     `# Reproduce the UI Shelf capture of ${name}\n${tagline}. Build a standalone project from the captured code and media. Use the UI Shelf demo as the visual and motion reference for this edition.`,
-    `## Source archive\nUse the gallery download below when reachable. The published archive fallback is:\nhttps://drive.usercontent.google.com/download?id=${archive.id}&export=download&confirm=t\nExtract into a clean project folder. Run npm install and npm run dev. Serve the captured entry at /${slug}/index.html and keep the redirect from /. Save each captured asset under its original relative path inside public/clone-sites/${slug}/. The capture root below can supply files or repairs missing from the ZIP. Save the actual responses locally, including images, posters, video, fonts, audio, 3D models, textures, shaders, and decoders as applicable. Preserve responsive sources, local fixtures and framework URL rewrites. When Vercel or localhost prevents direct download, use the published archive or an attached ZIP.`,
+    `## Source archive\nUse the gallery download below when reachable.${fallback}Extract into a clean project folder. Run npm install and npm run dev. Serve the captured entry at /${slug}/index.html and keep the redirect from /. Save each captured asset under its original relative path inside public/clone-sites/${slug}/. The capture root below can supply files or repairs missing from the ZIP. Save the actual responses locally, including images, posters, video, fonts, audio, 3D models, textures, shaders, and decoders as applicable. Preserve responsive sources, local fixtures and framework URL rewrites. When the gallery download is inaccessible, use the published archive or an attached ZIP.`,
     `## Desktop opening\n${brief.layout}`,
     `## Phone opening\n${brief.mobile}`,
     `## Scroll, animation and controls\n${brief.flow}\nKeep the captured JavaScript and CSS in their existing order. Reuse the site’s own scroll container, scene anchors, camera, layout breakpoints and timing. Play through the loading and entry states before judging the hero. Exercise one named action and, where scroll drives the scene, compare forward and reverse at the same position.`,
