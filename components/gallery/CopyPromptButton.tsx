@@ -4,13 +4,22 @@ import { useState } from "react";
 import { Check, Lock, Sparkles } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 
-export default function CopyPromptButton({ prompt }: { prompt: string }) {
+export default function CopyPromptButton({ prompt, captureSlug }: { prompt: string; captureSlug?: string }) {
   const { gate, isPro } = useAuth();
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const copied = status === "copied";
 
   const copy = async () => {
-    const value = prompt;
+    let value = prompt;
+    if (captureSlug) {
+      const origin = window.location.origin;
+      const configuredPreview = process.env.NEXT_PUBLIC_CLONE_PREVIEW_ORIGIN;
+      const capture = new URL(configuredPreview || origin);
+      if (!configuredPreview && ["localhost", "127.0.0.1", "[::1]"].includes(capture.hostname)) {
+        capture.hostname = "preview.localhost";
+      }
+      value += `\n\n## UI Shelf references\nUI Shelf demo: ${origin}/demo/${captureSlug}\nGallery ZIP: ${origin}/downloads/${captureSlug}.zip\nCapture root: ${capture.origin}/clone-sites/${captureSlug}/`;
+    }
     try {
       await navigator.clipboard.writeText(value);
     } catch {

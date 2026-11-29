@@ -11,6 +11,7 @@ const previewHost = previewOrigin ? new URL(previewOrigin).hostname : "preview.l
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_CLONE_PREVIEW_ORIGIN: previewOrigin },
   async redirects() {
+    if (!process.env.VERCEL) return [];
     return Object.entries(archives).map(([slug, { id }]) => ({
       source: "/downloads/" + slug + ".zip",
       destination: "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t",
@@ -23,12 +24,7 @@ const nextConfig: NextConfig = {
     routes.fallback = routes.fallback.map(route => ({
       ...route, source: "/:asset(.+\\.(?:png|webp|avif|jpe?g|gif|ico|mp4|webm|woff2?|ktx2))",
     }));
-    const variants = [
-      { source: "/immersive-g/webgl/home/reliefs_low_compressed.glb", destination: "/clone-sites/immersive-g/webgl/home/reliefs_high_compressed.glb" },
-      { source: "/immersive-g/webgl/about/model/bg_ultralow_draco.glb", destination: "/clone-sites/immersive-g/webgl/about/model/bg_low_draco.glb" },
-      { source: "/immersive-g/webgl/about/model/textures/ktx2/ultralow/:file", destination: "/clone-sites/immersive-g/webgl/about/model/textures/ktx2/low/:file" },
-    ];
-    return { ...routes, beforeFiles: [...variants, ...routes.beforeFiles] };
+    return routes;
   },
   headers() {
     return [
